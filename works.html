@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты — ЛОГХАУС</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ЛОГХАУС" class="logo-img">
+            <span>ЛОГХАУС</span>
+        </a>
+
+        <button class="burger" onclick="toggleMenu()" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="menu" id="menu">
+            <a href="index.html">Главная</a>
+            <a href="works.html">О нас</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- Блок 1: Фото слева, текст справа -->
+    <section class="split-screen">
+        <div class="split-bg" style="background-image: url('project.jpg');"></div>
+        
+        <div class="split-content">
+            <h2>Изготавливаем и строим любые проекты</h2>
+            <p>Мы предоставляем широкий спектр услуг по работе с оцилиндрованным бревном. Берёмся за любые проекты построек — от небольших и простых до масштабных и сложных.</p>
+            <p>Работаем с частными заказчиками, дачными кооперативами и строительными компаниями. Если у вас есть только идея — мы поможем её оформить, подберём подходящий диаметр бревна и предложим решение, которое подойдёт под ваш участок и бюджет.</p>
+        </div>
+    </section>
+
+    <!-- Блок 2: Как проходит работа -->
+    <section class="block">
+        <div class="container">
+            <p class="subhead">Как проходит работа над проектом</p>
+
+            <div class="grid-2x2 grid-white">
+                <div class="grid-card">
+                    <h3>1. Обсуждаем идею</h3>
+                    <p>Слушаем ваши пожелания, обсуждаем задачи, бюджет и сроки</p>
+                </div>
+                <div class="grid-card">
+                    <h3>2. Готовим расчёт</h3>
+                    <p>Считаем полную стоимость работ и материалов без скрытых доплат</p>
+                </div>
+                <div class="grid-card">
+                    <h3>3. Производим бревно</h3>
+                    <p>Изготавливаем комплект на своём станке с высокой точностью</p>
+                </div>
+                <div class="grid-card">
+                    <h3>4. Собираем на участке</h3>
+                    <p>Доставляем в любой регион и собираем сруб силами своих мастеров</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 3: Работаем по всей России + Карусель -->
+    <section class="block block-gray">
+        <div class="container">
+            <h2>Работаем по всей России</h2>
+            <p>Мы не ограничиваемся одним регионом. Производим бревно и комплектуем срубы на своём производстве, а доставляем и собираем — на вашем участке в любом уголке страны.</p>
+            <p>У нас свои строительные бригады, поэтому вам не нужно искать подрядчиков на месте. Привезём, соберём, проверим и сдадим готовый объект. Берёмся как за единичные заказы, так и за крупные проекты.</p>
+
+            <div class="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide" style="background-image: url('project1 (1).png');"></div>
+                    <div class="carousel-slide" style="background-image: url('project2.png');"></div>
+                    <div class="carousel-slide" style="background-image: url('project3.png');"></div>
+                    <div class="carousel-slide" style="background-image: url('project4.png');"></div>
+                    <div class="carousel-slide" style="background-image: url('project5.png');"></div>
+                </div>
+                
+                <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 4: Почему выбирают нас -->
+    <section class="block">
+        <div class="container">
+            <p class="subhead">Почему выбирают нас</p>
+
+            <div class="grid-2x2 grid-white">
+                <div class="grid-card">
+                    <h3>Прямо от производителя</h3>
+                    <p>Без посредников и лишних наценок</p>
+                </div>
+                <div class="grid-card">
+                    <h3>Своё производство</h3>
+                    <p>Полный контроль качества на каждом этапе</p>
+                </div>
+                <div class="grid-card">
+                    <h3>Свои бригады</h3>
+                    <p>Опытные мастера, которые собирают срубы по всей России</p>
+                </div>
+                <div class="grid-card">
+                    <h3>Любой масштаб</h3>
+                    <p>Реализуем проекты любой сложности и объёма</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-inner">
+
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo">
+                    <img src="logo.png" alt="ЛОГХАУС" class="footer-logo-img">
+                    <span>ЛОГХАУС</span>
+                </a>
+                <p class="footer-about">
+                    Изготавливаем и собираем постройки из оцилиндрованного бревна.
+                    Напрямую от производителя.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Разделы</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="works.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Связаться</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+79004600400">+7 (900) 460-04-00</a></li>
+                    <li><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ЛОГХАУС. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        // Логика карусели
+        let currentSlide = 0;
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        function moveSlide(direction) {
+            if (!track || slides.length === 0) return;
+
+            currentSlide += direction;
+
+            if (currentSlide < 0) {
+                currentSlide = slides.length - 1;
+            } else if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Плавное появление и меню
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('loaded');
+        });
+
+        function toggleMenu() {
+            document.getElementById('menu').classList.toggle('open');
+            document.querySelector('.burger').classList.toggle('active');
+        }
+
+        // Плавный переход по внутренним ссылкам
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+
+                if (href &&
+                    !href.startsWith('#') &&
+                    !href.startsWith('tel:') &&
+                    !href.startsWith('http') &&
+                    !href.startsWith('mailto:')) {
+
+                    e.preventDefault();
+                    document.body.classList.remove('loaded');
+
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
