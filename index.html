@@ -123,48 +123,159 @@
         </div>
     </section>
 
-    <!-- Калькулятор -->
+    <!-- Калькулятор сруба -->
     <section class="block block-gray" id="calculator">
         <div class="container">
-            <h2>Рассчитайте примерную стоимость</h2>
-            <p>Выберите тип постройки и укажите примерную площадь, чтобы понять порядок цен.</p>
+            <h2>Рассчитайте стоимость сруба</h2>
+            <p>Укажите параметры будущей постройки — калькулятор рассчитает примерный объём древесины и ориентировочную стоимость.</p>
 
-            <div class="calc-wrapper">
-                
-                <div class="calc-tabs">
-                    <button class="calc-tab active" data-type="banya">Баня</button>
-                    <button class="calc-tab" data-type="besedka">Беседка</button>
-                    <button class="calc-tab" data-type="dom">Дом</button>
-                    <button class="calc-tab" data-type="other">Другое</button>
+            <div class="calc-wrapper calc-modern" id="logCalc">
+                <div class="calc-progress" aria-label="Этапы расчёта">
+                    <div class="calc-progress-step active" data-progress="1"><span>1</span><b>Тип постройки</b></div>
+                    <div class="calc-progress-line"></div>
+                    <div class="calc-progress-step" data-progress="2"><span>2</span><b>Параметры сруба</b></div>
                 </div>
 
-                <div class="calc-slider-block" id="sliderBlock">
-                    <div class="calc-slider-header">
-                        <span>Площадь:</span>
-                        <span id="calc-value" class="calc-value">от 30 м²</span>
+                <!-- Шаг 1 -->
+                <div class="calc-step active" id="calcStep1">
+                    <h3 class="calc-step-title">Что планируете построить?</h3>
+                    <p class="calc-step-description">Выберите тип постройки, чтобы перейти к размерам.</p>
+                    <div class="calc-type-grid">
+                        <button type="button" class="calc-type-card selected" data-building="Баня">
+                            <span class="calc-type-icon">♨</span><strong>Баня</strong>
+                        </button>
+                        <button type="button" class="calc-type-card" data-building="Дом">
+                            <span class="calc-type-icon" aria-hidden="true">
+                                <svg viewBox="0 0 48 48" focusable="false"><path d="M5 22.5 24 7l19 15.5"/><path d="M11 20v21h26V20"/><path d="M20 41V27h8v14"/></svg>
+                            </span><strong>Дом</strong>
+                        </button>
+                        <button type="button" class="calc-type-card" data-building="Беседка">
+                            <span class="calc-type-icon" aria-hidden="true">
+                                <svg viewBox="0 0 48 48" focusable="false"><path d="M4 18 24 6l20 12H4Z"/><path d="M8 18h32M11 20v22M37 20v22M7 42h34"/><path d="M11 29h6M31 29h6M11 35h6M31 35h6"/></svg>
+                            </span><strong>Беседка</strong>
+                        </button>
+                        <button type="button" class="calc-type-card" data-building="Другое">
+                            <span class="calc-type-icon">＋</span><strong>Другое</strong>
+                        </button>
                     </div>
-                    <input type="range" id="calc-range" class="calc-range" min="10" max="60" value="30" step="5">
-                    <div class="calc-range-labels">
-                        <span id="label-min">10 м²</span>
-                        <span id="label-max">60 м²</span>
-                    </div>
-                    
-                    <div class="calc-result">
-                        <p>Примерная стоимость: <strong id="calc-price">от 135 000 ₽</strong></p>
-                        <p class="calc-note">Точная смета зависит от диаметра бревна и комплектации.</p>
+                    <div class="calc-step-actions calc-actions-end">
+                        <button type="button" class="calc-next-btn" id="calcNext1">Продолжить <span>→</span></button>
                     </div>
                 </div>
 
-                <div class="calc-other-block" id="otherBlock" style="display: none;">
+                <!-- Нестандартный проект: показывается вместо стандартного расчёта -->
+                <div class="calc-other-block" id="calcOther" hidden>
+                    <h3 class="calc-step-title">Нестандартный проект</h3>
                     <p>У вас нестандартный проект? Мы берёмся за любые задачи!</p>
-                    <p>Позвоните нам или напишите в мессенджер — обсудим детали и рассчитаем стоимость индивидуально.</p>
+                    <p>Позвоните нам или напишите — обсудим детали и рассчитаем стоимость индивидуально.</p>
                     <div class="calc-other-actions">
                         <a href="tel:+79004600400" class="call-btn">+7 (900) 460-04-00</a>
                         <a href="https://wa.me/79004600400" class="calc-social-btn" target="_blank" rel="noopener">WhatsApp</a>
                         <a href="https://t.me/username" class="calc-social-btn" target="_blank" rel="noopener">Telegram</a>
                     </div>
+                    <div class="calc-step-actions calc-actions-end">
+                        <button type="button" class="calc-back-btn" id="calcOtherBack">← Назад к выбору</button>
+                    </div>
                 </div>
 
+                <!-- Шаг 2 -->
+                <div class="calc-step" id="calcStep2">
+                    <div class="calc-selected-type">Тип постройки: <strong id="selectedBuilding">Баня</strong></div>
+                    <h3 class="calc-step-title">Размеры и параметры</h3>
+                    <div class="calc-fields-grid">
+                        <label class="calc-field">
+                            <span>Длина постройки, м</span>
+                            <input type="number" id="calcLength" min="1" max="50" step="0.1" value="6">
+                        </label>
+                        <label class="calc-field">
+                            <span>Ширина постройки, м</span>
+                            <input type="number" id="calcWidth" min="1" max="50" step="0.1" value="4">
+                        </label>
+                        <label class="calc-field">
+                            <span>Высота стен, м</span>
+                            <input type="number" id="calcWallHeight" min="1" max="10" step="0.1" value="2.5">
+                        </label>
+                        <label class="calc-field">
+                            <span>Диаметр бревна, мм</span>
+                            <select id="calcDiameter">
+                                <option value="160">160 мм</option>
+                                <option value="180">180 мм</option>
+                                <option value="200">200 мм</option>
+                                <option value="220" selected>220 мм</option>
+                                <option value="240">240 мм</option>
+                                <option value="260">260 мм</option>
+                                <option value="280">280 мм</option>
+                                <option value="300">300 мм</option>
+                            </select>
+                        </label>
+                        <label class="calc-field calc-field-full">
+                            <span>Выпуск бревна за углы, м</span>
+                            <input type="number" id="calcOverhang" min="0" max="1" step="0.05" value="0.2">
+                            <small>Насколько концы брёвен выступают за углы постройки. Можно оставить 0,2 м.</small>
+                        </label>
+                    </div>
+
+                    <div class="calc-extra-options">
+                        <h4>Дополнительные элементы</h4>
+                        <label class="calc-toggle-row">
+                            <span><strong>Фронтоны</strong><small>Треугольные части стен под крышей</small></span>
+                            <input type="checkbox" id="calcGables">
+                            <span class="calc-toggle"></span>
+                        </label>
+                        <div class="calc-extra-field" id="gableFields" hidden>
+                            <label class="calc-field">
+                                <span>Высота фронтона, м</span>
+                                <input type="number" id="calcGableHeight" min="0.5" max="10" step="0.1" value="2">
+                            </label>
+                        </div>
+
+                        <label class="calc-toggle-row">
+                            <span><strong>Внутренние перегородки</strong><small>Перегородки внутри постройки</small></span>
+                            <input type="checkbox" id="calcPartitions">
+                            <span class="calc-toggle"></span>
+                        </label>
+                        <div class="calc-extra-field" id="partitionFields" hidden>
+                            <label class="calc-field">
+                                <span>Общая длина перегородок, м</span>
+                                <input type="number" id="calcPartitionLength" min="0.1" max="100" step="0.1" value="4">
+                            </label>
+                            <label class="calc-field">
+                                <span>Высота перегородок, м</span>
+                                <input type="number" id="calcPartitionHeight" min="1" max="10" step="0.1" value="2.5">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="calc-error" id="calcError" role="alert" hidden></div>
+                    <div class="calc-step-actions">
+                        <button type="button" class="calc-back-btn" id="calcBack">← Назад</button>
+                        <button type="button" class="calc-next-btn" id="calcCalculate">Рассчитать стоимость</button>
+                    </div>
+                </div>
+
+                <!-- Результат -->
+                <div class="calc-result-panel" id="calcResult" hidden>
+                    <div class="calc-result-heading">
+                        <span class="calc-result-check">✓</span>
+                        <div><h3>Предварительный расчёт готов</h3><p id="resultBuilding">Баня</p></div>
+                    </div>
+                    <div class="calc-result-main">
+                        <span>Ориентировочная стоимость сруба</span>
+                        <strong id="resultPrice">от 0 ₽</strong>
+                        <small>по базовой цене 18 500 ₽ за 1 м³</small>
+                    </div>
+                    <div class="calc-result-details">
+                        <div><span>Наружные стены</span><strong id="resultWalls">0 м³</strong></div>
+                        <div><span>Фронтоны</span><strong id="resultGables">0 м³</strong></div>
+                        <div><span>Перегородки</span><strong id="resultPartitions">0 м³</strong></div>
+                        <div class="calc-result-total"><span>Общий объём древесины</span><strong id="resultVolume">0 м³</strong></div>
+                    </div>
+                    <p class="calc-note">Расчёт предварительный и выполнен по упрощённой геометрической модели. Он не учитывает проёмы окон и дверей, конструктивные особенности проекта, отходы и дополнительные работы. Итоговую стоимость подтвердит специалист после уточнения проекта.</p>
+                    <div class="calc-step-actions">
+                        <button type="button" class="calc-back-btn" id="calcEdit">Изменить параметры</button>
+                        <button type="button" class="calc-next-btn" id="calcRestart">Рассчитать другой проект</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -210,93 +321,153 @@
     </footer>
 
     <!-- Скрипты -->
-        <script>
-        // 1. Плавное появление страницы и логика калькулятора
+    <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Появление страницы
             document.body.classList.add('loaded');
 
-            // Логика калькулятора
-            const calcData = {
-                banya:   { min: 10, max: 60,  step: 5,  defaultValue: 30 },
-                besedka: { min: 5,  max: 40,  step: 5,  defaultValue: 15 },
-                dom:     { min: 30, max: 250, step: 10, defaultValue: 100 }
-            };
+            const calculator = document.getElementById('logCalc');
+            if (calculator) {
+                const PRICE_PER_M3 = 18500;
+                const WORKING_HEIGHT_RATIO = 0.865; // ориентировочно; зависит от профиля и паза производителя
+                let buildingType = 'Баня';
 
-            const tabs = document.querySelectorAll('.calc-tab');
-            const range = document.getElementById('calc-range');
-            const sliderBlock = document.getElementById('sliderBlock');
-            const otherBlock = document.getElementById('otherBlock');
-            const calcValue = document.getElementById('calc-value');
-            const calcPrice = document.getElementById('calc-price');
-            const labelMin = document.getElementById('label-min');
-            const labelMax = document.getElementById('label-max');
+                const $ = (id) => document.getElementById(id);
+                const number = (id) => Number($(id).value);
+                const formatMoney = (value) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(Math.round(value));
+                const formatVolume = (value) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 
-            if (range) {
-                function updateCalc() {
-                    const value = parseInt(range.value);
-                    calcValue.textContent = 'от ' + value + ' м²';
-                    const estimatedPrice = value * 4500; 
-                    const formattedPrice = new Intl.NumberFormat('ru-RU').format(estimatedPrice);
-                    calcPrice.textContent = 'от ' + formattedPrice + ' ₽';
+                function showStep(step) {
+                    $('calcStep1').classList.toggle('active', step === 1);
+                    $('calcStep2').classList.toggle('active', step === 2);
+                    $('calcOther').hidden = true;
+                    $('calcResult').hidden = true;
+                    calculator.querySelectorAll('.calc-progress-step').forEach((item) => {
+                        const current = Number(item.dataset.progress);
+                        item.classList.toggle('active', current === step);
+                        item.classList.toggle('completed', current < step);
+                    });
                 }
 
-                tabs.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const type = btn.getAttribute('data-type');
-                        
-                        tabs.forEach(tab => tab.classList.remove('active'));
-                        btn.classList.add('active');
-
-                        if (type === 'other') {
-                            sliderBlock.style.display = 'none';
-                            otherBlock.style.display = 'block';
-                        } else {
-                            sliderBlock.style.display = 'block';
-                            otherBlock.style.display = 'none';
-
-                            const data = calcData[type];
-                            range.min = data.min;
-                            range.max = data.max;
-                            range.step = data.step;
-                            range.value = data.defaultValue;
-
-                            labelMin.textContent = data.min + ' м²';
-                            labelMax.textContent = data.max + ' м²';
-                            updateCalc();
-                        }
+                calculator.querySelectorAll('.calc-type-card').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        calculator.querySelectorAll('.calc-type-card').forEach((item) => item.classList.remove('selected'));
+                        button.classList.add('selected');
+                        buildingType = button.dataset.building;
+                        $('selectedBuilding').textContent = buildingType;
                     });
                 });
 
-                range.addEventListener('input', updateCalc);
-                updateCalc();
+                $('calcNext1').addEventListener('click', () => {
+                    if (buildingType === 'Другое') {
+                        $('calcStep1').classList.remove('active');
+                        $('calcStep2').classList.remove('active');
+                        $('calcResult').hidden = true;
+                        $('calcOther').hidden = false;
+                        calculator.querySelectorAll('.calc-progress-step').forEach((item) => {
+                            item.classList.remove('active', 'completed');
+                        });
+                    } else {
+                        showStep(2);
+                    }
+                });
+                $('calcOtherBack').addEventListener('click', () => showStep(1));
+                $('calcBack').addEventListener('click', () => showStep(1));
+                $('calcEdit').addEventListener('click', () => showStep(2));
+                $('calcGables').addEventListener('change', (event) => { $('gableFields').hidden = !event.target.checked; });
+                $('calcPartitions').addEventListener('change', (event) => { $('partitionFields').hidden = !event.target.checked; });
+
+                function calculate() {
+                    $('calcError').hidden = true;
+                    const length = number('calcLength');
+                    const width = number('calcWidth');
+                    const wallHeight = number('calcWallHeight');
+                    const diameterMm = number('calcDiameter');
+                    const overhang = number('calcOverhang');
+                    const gablesEnabled = $('calcGables').checked;
+                    const partitionsEnabled = $('calcPartitions').checked;
+                    const gableHeight = number('calcGableHeight');
+                    const partitionLength = number('calcPartitionLength');
+                    const partitionHeight = number('calcPartitionHeight');
+
+                    const required = [length, width, wallHeight, diameterMm, overhang];
+                    if (required.some((v) => !Number.isFinite(v)) || length <= 0 || width <= 0 || wallHeight <= 0 || overhang < 0 || diameterMm <= 0 || (gablesEnabled && (!Number.isFinite(gableHeight) || gableHeight <= 0)) || (partitionsEnabled && (!Number.isFinite(partitionLength) || partitionLength <= 0 || !Number.isFinite(partitionHeight) || partitionHeight <= 0))) {
+                        $('calcError').textContent = 'Проверьте введённые значения. Размеры должны быть больше нуля.';
+                        $('calcError').hidden = false;
+                        return;
+                    }
+
+                    const diameter = diameterMm / 1000;
+                    const workingHeight = diameter * WORKING_HEIGHT_RATIO;
+                    const logSectionArea = Math.PI * Math.pow(diameter / 2, 2);
+                    const wallCourses = Math.ceil(wallHeight / workingHeight);
+                    const perimeterWithReleases = 2 * (length + width) + 8 * overhang;
+                    const wallVolume = perimeterWithReleases * wallCourses * logSectionArea;
+
+                    // Для фронтонов суммируется длина рядов треугольной стены с постепенным сужением к вершине.
+                    let gableVolume = 0;
+                    if (gablesEnabled) {
+                        const gableCourses = Math.ceil(gableHeight / workingHeight);
+                        let totalGableLogLength = 0;
+                        for (let row = 0; row < gableCourses; row++) {
+                            const rowCenterHeight = (row + 0.5) * workingHeight;
+                            const remainingWidth = width * Math.max(0, 1 - rowCenterHeight / gableHeight);
+                            totalGableLogLength += remainingWidth * 2; // два фронтона
+                        }
+                        gableVolume = totalGableLogLength * logSectionArea;
+                    }
+
+                    let partitionVolume = 0;
+                    if (partitionsEnabled) {
+                        const partitionCourses = Math.ceil(partitionHeight / workingHeight);
+                        partitionVolume = partitionLength * partitionCourses * logSectionArea;
+                    }
+
+                    const totalVolume = wallVolume + gableVolume + partitionVolume;
+                    const estimatedPrice = totalVolume * PRICE_PER_M3;
+
+                    $('resultBuilding').textContent = buildingType;
+                    $('resultWalls').textContent = formatVolume(wallVolume) + ' м³';
+                    $('resultGables').textContent = formatVolume(gableVolume) + ' м³';
+                    $('resultPartitions').textContent = formatVolume(partitionVolume) + ' м³';
+                    $('resultVolume').textContent = formatVolume(totalVolume) + ' м³';
+                    $('resultPrice').textContent = 'от ' + formatMoney(estimatedPrice) + ' ₽';
+
+                    $('calcStep1').classList.remove('active');
+                    $('calcStep2').classList.remove('active');
+                    $('calcResult').hidden = false;
+                    calculator.querySelectorAll('.calc-progress-step').forEach((item) => {
+                        item.classList.add('completed');
+                        item.classList.remove('active');
+                    });
+                }
+
+                $('calcCalculate').addEventListener('click', calculate);
+                $('calcRestart').addEventListener('click', () => {
+                    $('calcGables').checked = false;
+                    $('calcPartitions').checked = false;
+                    $('gableFields').hidden = true;
+                    $('partitionFields').hidden = true;
+                    $('calcError').hidden = true;
+                    calculator.querySelectorAll('.calc-type-card').forEach((item) => item.classList.toggle('selected', item.dataset.building === 'Баня'));
+                    buildingType = 'Баня';
+                    $('selectedBuilding').textContent = buildingType;
+                    showStep(1);
+                });
             }
         });
 
-        // 2. Меню-бургер
         function toggleMenu() {
             document.getElementById('menu').classList.toggle('open');
             document.querySelector('.burger').classList.toggle('active');
         }
 
-        // 3. Плавный переход по внутренним ссылкам
         document.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', function(e) {
                 const href = this.getAttribute('href');
-                // Проверяем, что ссылка внутренняя и не якорь (чтобы калькулятор работал)
-                if (href && 
-                    !href.startsWith('#') && 
-                    !href.startsWith('tel:') && 
-                    !href.startsWith('http') && 
-                    !href.startsWith('mailto:') && 
-                    !href.includes('#')) { // <- Добавили защиту для ссылок с #calculator
-
+                if (href && !href.startsWith('#') && !href.startsWith('tel:') && !href.startsWith('http') && !href.startsWith('mailto:') && !href.includes('#')) {
                     e.preventDefault();
                     document.body.classList.remove('loaded');
-
-                    setTimeout(() => {
-                        window.location.href = href;
-                    }, 400);
+                    setTimeout(() => { window.location.href = href; }, 400);
                 }
             });
         });
